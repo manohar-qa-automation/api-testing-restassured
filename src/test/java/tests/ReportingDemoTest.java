@@ -37,6 +37,28 @@ public class ReportingDemoTest extends BaseTest {
         System.out.println(response.asString());
         test.info("Response printed in console");
 
+        // ----- PATCH-----
+        Map<String, Object> patchPayload = new HashMap<>();
+        patchPayload.put("job", "Lead Engineer");
+
+        Response patchResponse = RestAssured
+                .given()
+                .contentType(ContentType.JSON)
+                .pathParam("id", 1)
+                .when()
+                .patch(Endpoints.USERS + "/{id}");
+
+//        Assert.assertEquals(patccResponse.getStatusCode(), 200);
+
+        // -----DELETE -----
+        Response deleteResponse = RestAssured
+                .given()
+                .contentType(ContentType.JSON)
+                .pathParam("id", 1)
+                .when()
+                .delete(Endpoints.USERS + "/{id}");
+        Assert.assertTrue(deleteResponse.getStatusCode() == 200 || deleteResponse.getStatusCode() == 204);
+
         extent.flush();
 
     }
